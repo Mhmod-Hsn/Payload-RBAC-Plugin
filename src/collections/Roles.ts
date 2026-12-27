@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import type { PluginOptions } from '../types'
+import type { PluginOptions } from '../types.js'
 
 export const createRolesCollection = (options: PluginOptions): CollectionConfig => {
   const slug = options.rolesCollectionSlug || 'roles'

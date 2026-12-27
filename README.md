@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/npm/l/payload-rbac-plugin.svg?style=flat-square)](https://github.com/Mhmod-Hsn/Payload-RBAC-Plugin/blob/main/LICENSE)
 [![CI Status](https://img.shields.io/github/actions/workflow/status/Mhmod-Hsn/Payload-RBAC-Plugin/ci.yml?branch=main&style=flat-square)](https://github.com/Mhmod-Hsn/Payload-RBAC-Plugin/actions)
 
-A professional, database-backed Role-Based Access Control (RBAC) system for [Payload CMS](https://payloadcms.com) (v3). 
+A professional, database-backed Role-Based Access Control (RBAC) system for [Payload CMS](https://payloadcms.com) (v4 beta).
 
 This plugin emphasizes checking **permissions instead of roles** to avoid hard-coded authorization logic in your source code, making your access control highly scalable, modular, and dynamic.
 
@@ -23,7 +23,9 @@ This plugin emphasizes checking **permissions instead of roles** to avoid hard-c
 - **Helper Utilities**: Simple and robust functions to check permissions (`hasPermission`) and access control wrappers (`checkPermission`).
 - **Fully Tested**: Powered by a robust integration and unit test suite built with Vitest.
 
-## Screenshots
+> **Before deployment** configure `rolesAccess` and `permissionsAccess`. Both collections default to public CRUD. Hiding navigation only affects the admin UI. Restrict writes to the user roles field in your auth collection. Bulk generation requires permission to read and create permissions.
+
+## Screenshots (Payload v3)
 
 ### 1. Permissions List View
 Shows flat generated permissions (e.g. `posts:create`, `posts:read`) and legacy system permissions.
@@ -49,15 +51,14 @@ Assign permissions directly to roles in the admin UI.
 
 ## Installation
 
-Add the plugin to your project:
+Plugin 2.0.0-beta.1 targets Payload and `@payloadcms/ui` **4.0.0-beta.15**. Align all Payload packages before upgrading. Use Node.js 24.22.3 or later in the 24.x line, or 26.13.1 and up. For Payload 3.85+ on v3, stay on `payload-rbac-plugin@1`.
 
 ```bash
-pnpm add payload-rbac-plugin
-# or
-npm install payload-rbac-plugin
-# or
-yarn add payload-rbac-plugin
+npm install payload-rbac-plugin@2.0.0-beta.1
 ```
+
+Keep your existing `rbac()` options and collection slugs. Back up your database, apply the Payload upgrade in staging, regenerate types and the admin import map, then sign in again. Verify role assignments and conditional reads with a non-admin account. The plugin adds no database migration in this beta.
+
 
 ---
 

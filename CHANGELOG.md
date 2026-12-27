@@ -1,6 +1,14 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## [2.0.0-beta.1] — 2026-12-27
+
+- Requires Payload and @payloadcms/ui 4.0.0-beta.15 and Node.js ^24.22.3 or >=26.13.1. Payload 3 projects should remain on plugin 1.x.
+- Migrated bulk generator controls to v4 field settings and updated permission checks for v4 user types.
+- Bulk lookups and additional creates now enforce the caller’s access using the original request. Grant permission managers both read and create access.
+- Fixed native Node ESM resolution for the compiled package. No plugin schema changes.
+
 ## [1.1.0]
 
 ### Added

@@ -5,6 +5,7 @@ import { devUser } from './helpers/credentials'
 export const seed = async (payload: Payload) => {
   const { totalDocs } = await payload.count({
     collection: 'users',
+    overrideAccess: true,
     where: {
       email: {
         equals: devUser.email,
@@ -16,6 +17,7 @@ export const seed = async (payload: Payload) => {
     await payload.create({
       collection: 'users',
       data: devUser,
+      overrideAccess: true,
     })
   }
 }

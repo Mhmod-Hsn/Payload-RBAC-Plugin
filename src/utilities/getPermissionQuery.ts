@@ -12,17 +12,18 @@ import type { PayloadRequest, Where } from 'payload'
  * @returns boolean | Where
  */
 export const getPermissionQuery = (
-  user: PayloadRequest['user'] | null | undefined,
+  user: null | PayloadRequest['user'] | undefined,
   requiredPermission: string,
 ): boolean | Where => {
-  if (!user || !user.roles || !Array.isArray(user.roles)) {
+  if (!user || !('roles' in user) || !Array.isArray(user.roles)) {
     return false
   }
 
+  const roles = user.roles
   let hasPerm = false
   const allConditions: any[] = []
 
-  for (const role of user.roles) {
+  for (const role of roles) {
     if (typeof role !== 'object' || role === null) {
       continue
     }
@@ -66,7 +67,7 @@ export const getPermissionQuery = (
         if (typeof parsedValue === 'string') {
           if (parsedValue === '{{user.roles}}') {
             parsedValue =
-              user.roles?.map((r: any) => (typeof r === 'string' ? r : r?.id)).filter(Boolean) || []
+              roles.map((r: any) => (typeof r === 'string' ? r : r?.id)).filter(Boolean) || []
           } else if (parsedValue === '{{user.role}}') {
             // Support for single role field if it exists
             const singleRole = (user as any).role
@@ -94,7 +95,7 @@ export const getPermissionQuery = (
     })
 
     if (orConditions.length === 1) {
-      return orConditions[0] as Where
+      return orConditions[0]
     }
 
     return { or: orConditions } as Where

@@ -9,10 +9,10 @@ import type { PayloadRequest } from 'payload'
  * @returns boolean
  */
 export const hasPermission = (
-  user: PayloadRequest['user'] | null | undefined,
+  user: null | PayloadRequest['user'] | undefined,
   requiredPermission: string,
 ): boolean => {
-  if (!user || !user.roles || !Array.isArray(user.roles)) {
+  if (!user || !('roles' in user) || !Array.isArray(user.roles)) {
     return false
   }
 

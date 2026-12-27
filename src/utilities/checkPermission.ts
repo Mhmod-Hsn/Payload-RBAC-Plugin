@@ -1,4 +1,4 @@
-import { getPermissionQuery } from './getPermissionQuery';
+import { getPermissionQuery } from './getPermissionQuery.js';
 
 /**
  * A Higher-Order Function to drop into Payload Collection access control fields.

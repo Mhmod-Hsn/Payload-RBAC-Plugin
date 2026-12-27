@@ -3,8 +3,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import path from 'path';
 import { buildConfig } from 'payload';
-import { checkPermission, hasPermission, rbac } from 'rbac';
-import sharp from 'sharp';
+import { checkPermission, hasPermission, rbac } from 'payload-rbac-plugin';
 import { fileURLToPath } from 'url';
 
 import { testEmailAdapter } from './helpers/testEmailAdapter';
@@ -37,22 +36,22 @@ const buildConfigWithMemoryDB = async () => {
     },
     collections: [
       {
-        access: {
-          read: checkPermission('posts:read'),
-          create: checkPermission('posts:create'),
-          update: checkPermission('posts:update'),
-          delete: checkPermission('posts:delete'),
-        },
         slug: 'posts',
+        access: {
+          create: checkPermission('posts:create'),
+          delete: checkPermission('posts:delete'),
+          read: checkPermission('posts:read'),
+          update: checkPermission('posts:update'),
+        },
         fields: [],
       },
       {
         slug: "media",
         access: {
-          read: checkPermission('media:read'),
           create: checkPermission('media:create'),
-          update: checkPermission('media:update'),
           delete: checkPermission('media:delete'),
+          read: checkPermission('media:read'),
+          update: checkPermission('media:update'),
         },
         fields: [],
         upload: {
@@ -62,10 +61,10 @@ const buildConfigWithMemoryDB = async () => {
       {
         slug:"users",
         access: {
-          read: checkPermission('users:read'),
           create: checkPermission('users:create'),
-          update: checkPermission('users:update'),
           delete: checkPermission('users:delete'),
+          read: checkPermission('users:read'),
+          update: checkPermission('users:update'),
         },
         auth: true,
         fields: [],
@@ -88,7 +87,6 @@ const buildConfigWithMemoryDB = async () => {
       }),
     ],
     secret: process.env.PAYLOAD_SECRET || 'test-secret_key',
-    sharp,
     typescript: {
       outputFile: path.resolve(dirname, 'payload-types.ts'),
     },

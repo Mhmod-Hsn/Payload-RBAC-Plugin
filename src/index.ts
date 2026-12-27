@@ -1,8 +1,9 @@
 import type { Config } from 'payload';
-import type { PluginOptions } from './types';
 
-import { createPermissionsCollection } from './collections/Permissions';
-import { createRolesCollection } from './collections/Roles';
+import type { PluginOptions } from './types.js';
+
+import { createPermissionsCollection } from './collections/Permissions.js';
+import { createRolesCollection } from './collections/Roles.js';
 
 export const rbac =
   (pluginOptions?: PluginOptions) =>
@@ -33,12 +34,12 @@ export const rbac =
       authCollection.fields.push({
         name: 'roles',
         type: 'relationship',
-        relationTo: rolesSlug,
-        hasMany: true,
-        saveToJWT: true,
         admin: {
           description: 'Roles assigned to this user.',
         },
+        hasMany: true,
+        relationTo: rolesSlug,
+        saveToJWT: true,
       })
     } else {
       console.warn(`[rbac-plugin] Auth collection '${authSlug}' not found. Cannot inject roles field.`)
@@ -48,6 +49,6 @@ export const rbac =
   }
 
 // Export utilities and types for consumers
-export * from './types';
-export * from './utilities/index';
+export * from './types.js';
+export * from './utilities/index.js';
 

@@ -1,2 +1,2 @@
-export { BeforeDashboardServer } from '../components/BeforeDashboardServer';
+export { BeforeDashboardServer } from '../components/BeforeDashboardServer.js';
 

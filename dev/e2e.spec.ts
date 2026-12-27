@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-// this is an example Playwright e2e test
-test('should render admin panel logo', async ({ page }) => {
-  await page.goto('/admin')
+test('shows the dashboard and hides RBAC navigation for a user without roles', async ({ page }) => {
+  await page.goto('/admin', { waitUntil: 'networkidle' })
 
   // login
   await page.fill('#field-email', 'dev@payloadcms.com')
@@ -10,6 +9,8 @@ test('should render admin panel logo', async ({ page }) => {
   await page.click('.form-submit button')
 
   // should show dashboard
-  await expect(page).toHaveTitle(/Dashboard/)
-  await expect(page.locator('.graphic-icon')).toBeVisible()
+  await expect(page).toHaveTitle(/Dashboard/, { timeout: 25000 })
+  await expect(page.getByRole('heading', { name: /^Welcome/ })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Collections' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /^(Roles|Permissions)$/ })).toHaveCount(0)
 })

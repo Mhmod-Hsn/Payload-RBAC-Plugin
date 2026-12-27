@@ -25,6 +25,7 @@ export const defaultESLintIgnores = [
 const tsPlugin = payloadEsLintConfig.find(c => c.plugins && c.plugins['@typescript-eslint'])?.plugins?.['@typescript-eslint']
 
 export default [
+  { ignores: [...defaultESLintIgnores, "playwright-report/**", "test-results/**", "**/importMap.js"] },
   ...payloadEsLintConfig,
   {
     plugins: tsPlugin ? { '@typescript-eslint': tsPlugin } : {},

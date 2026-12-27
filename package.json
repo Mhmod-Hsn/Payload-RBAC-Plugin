@@ -1,6 +1,6 @@
 {
   "name": "payload-rbac-plugin",
-  "version": "1.1.0",
+  "version": "2.0.0-beta.1",
   "description": "RBAC plugin for payloadcms",
   "repository": {
     "type": "git",
@@ -48,7 +48,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.spec.*"
   ],
   "scripts": {
     "build": "pnpm copyfiles && pnpm build:types && pnpm build:swc",
@@ -56,27 +57,28 @@
     "build:types": "tsc --outDir dist --rootDir ./src",
     "clean": "rimraf {dist,*.tsbuildinfo}",
     "copyfiles": "copyfiles -u 1 \"src/**/*.{html,css,scss,ttf,woff,woff2,eot,svg,jpg,png,json}\" dist/",
-    "dev": "next dev dev --turbo",
+    "dev": "pnpm build && next dev dev --turbo",
     "dev:generate-importmap": "pnpm dev:payload generate:importmap",
     "dev:generate-types": "pnpm dev:payload generate:types",
-    "dev:payload": "cross-env PAYLOAD_CONFIG_PATH=./dev/payload.config.ts payload",
+    "dev:payload": "pnpm build && cross-env PAYLOAD_CONFIG_PATH=./dev/payload.config.ts payload",
     "generate:importmap": "pnpm dev:generate-importmap",
     "generate:types": "pnpm dev:generate-types",
     "lint": "eslint",
     "lint:fix": "eslint ./src --fix",
     "test": "pnpm test:int && pnpm test:e2e",
     "test:e2e": "playwright test",
-    "test:int": "vitest"
+    "test:int": "pnpm build && vitest",
+    "test:package": "node --input-type=module -e \"import { rbac } from 'payload-rbac-plugin'; if (typeof rbac() !== 'function') process.exit(1)\""
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
-    "@payloadcms/db-mongodb": "^3.85.0",
-    "@payloadcms/db-postgres": "^3.85.0",
-    "@payloadcms/db-sqlite": "^3.85.0",
+    "@payloadcms/db-mongodb": "4.0.0-beta.15",
+    "@payloadcms/db-postgres": "4.0.0-beta.15",
+    "@payloadcms/db-sqlite": "4.0.0-beta.15",
     "@payloadcms/eslint-config": "3.28.0",
-    "@payloadcms/next": "^3.85.0",
-    "@payloadcms/richtext-lexical": "^3.85.0",
-    "@payloadcms/ui": "^3.85.0",
+    "@payloadcms/next": "4.0.0-beta.15",
+    "@payloadcms/richtext-lexical": "4.0.0-beta.15",
+    "@payloadcms/ui": "4.0.0-beta.15",
     "@playwright/test": "1.58.2",
     "@swc-node/register": "1.10.9",
     "@swc/cli": "0.6.0",
@@ -86,16 +88,16 @@
     "copyfiles": "2.4.1",
     "cross-env": "^7.0.3",
     "eslint": "^9.23.0",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "16.5.3",
     "graphql": "^16.8.1",
     "mongodb-memory-server": "10.1.4",
-    "next": "16.2.6",
+    "next": "16.5.3",
     "open": "^10.1.0",
-    "payload": "^3.85.0",
+    "payload": "4.0.0-beta.15",
     "prettier": "^3.4.2",
     "qs-esm": "8.0.1",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "rimraf": "3.0.2",
     "sharp": "0.34.2",
     "sort-package-json": "^2.10.0",
@@ -104,10 +106,11 @@
     "vitest": "^4.1.8"
   },
   "peerDependencies": {
-    "payload": "^3.85.0"
+    "payload": "4.0.0-beta.15",
+    "@payloadcms/ui": "4.0.0-beta.15"
   },
   "engines": {
-    "node": "^18.20.2 || >=20.9.0",
+    "node": "^24.22.3 || >=26.13.1",
     "pnpm": "^9 || ^10"
   },
   "publishConfig": {
@@ -129,7 +132,8 @@
       }
     },
     "main": "./dist/index.js",
-    "types": "./dist/index.d.ts"
+    "types": "./dist/index.d.ts",
+    "tag": "beta"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

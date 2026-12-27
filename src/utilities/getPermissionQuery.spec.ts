@@ -1,5 +1,7 @@
 import type { PayloadRequest } from 'payload'
+
 import { describe, expect, it } from 'vitest'
+
 import { getPermissionQuery } from './getPermissionQuery'
 
 describe('getPermissionQuery', () => {

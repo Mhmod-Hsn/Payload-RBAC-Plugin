@@ -8,8 +8,6 @@
     "**/*.cjs",
     "**/*.ts",
     "**/*.tsx",
-    "../src/**/*.ts",
-    "../src/**/*.tsx",
     "next.config.mjs",
     ".next/types/**/*.ts"
   ],
@@ -18,15 +16,6 @@
     "paths": {
       "@payload-config": [
         "./payload.config.ts"
-      ],
-      "rbac": [
-        "../src/index.ts"
-      ],
-      "rbac/client": [
-        "../src/exports/client.ts"
-      ],
-      "rbac/rsc": [
-        "../src/exports/rsc.ts"
       ]
     },
     "noEmit": true,

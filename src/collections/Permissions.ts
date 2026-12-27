@@ -1,8 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import type { PluginOptions } from '../types'
+import type { PluginOptions } from '../types.js'
 
-import { createBeforePermissionChangeHook } from '../hooks/beforePermissionChange'
+import { createBeforePermissionChangeHook } from '../hooks/beforePermissionChange.js'
 
 export const createPermissionsCollection = (options: PluginOptions): CollectionConfig => {
   const slug = options.permissionsCollectionSlug || 'permissions'
@@ -29,8 +29,7 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
           condition: (data) => !data?.id && !data?._id && !data?.createdAt,
           description:
             'Choose whether to create a single custom permission or generate multiple CRUD permissions at once.',
-          disableListColumn: true,
-          disableListFilter: true,
+          disabled: { column: true, filter: true },
         },
         defaultValue: 'single',
         options: [
@@ -65,15 +64,14 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
           {
             name: 'field',
             type: 'text',
-            required: true,
             admin: {
               description: 'The document field to check (e.g. "sender" or "status").',
             },
+            required: true,
           },
           {
             name: 'operator',
             type: 'select',
-            required: true,
             defaultValue: 'equals',
             options: [
               { label: 'Equals', value: 'equals' },
@@ -86,6 +84,7 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
               { label: 'Like', value: 'like' },
               { label: 'Contains', value: 'contains' },
             ],
+            required: true,
           },
           {
             name: 'value',
@@ -103,8 +102,7 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
         admin: {
           condition: (data) => data?.type === 'bulk',
           description: 'Enter a collection slug (e.g., "posts") to auto-generate permissions.',
-          disableListColumn: true,
-          disableListFilter: true,
+          disabled: { column: true, filter: true },
         },
       },
       {
@@ -115,8 +113,7 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
             type: 'checkbox',
             admin: {
               condition: (data) => data?.type === 'bulk',
-              disableListColumn: true,
-              disableListFilter: true,
+              disabled: { column: true, filter: true },
               width: '25%',
             },
             defaultValue: false,
@@ -126,8 +123,7 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
             type: 'checkbox',
             admin: {
               condition: (data) => data?.type === 'bulk',
-              disableListColumn: true,
-              disableListFilter: true,
+              disabled: { column: true, filter: true },
               width: '25%',
             },
             defaultValue: false,
@@ -137,8 +133,7 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
             type: 'checkbox',
             admin: {
               condition: (data) => data?.type === 'bulk',
-              disableListColumn: true,
-              disableListFilter: true,
+              disabled: { column: true, filter: true },
               width: '25%',
             },
             defaultValue: false,
@@ -148,8 +143,7 @@ export const createPermissionsCollection = (options: PluginOptions): CollectionC
             type: 'checkbox',
             admin: {
               condition: (data) => data?.type === 'bulk',
-              disableListColumn: true,
-              disableListFilter: true,
+              disabled: { column: true, filter: true },
               width: '25%',
             },
             defaultValue: false,

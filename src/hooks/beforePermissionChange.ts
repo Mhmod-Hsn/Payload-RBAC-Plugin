@@ -20,6 +20,8 @@ export const createBeforePermissionChangeHook = (slug: string): CollectionBefore
       for (const name of generatedNames) {
         const existing = await req.payload.find({
           collection: slug,
+          overrideAccess: false,
+          req,
           where: {
             name: { equals: name },
           },
@@ -44,6 +46,8 @@ export const createBeforePermissionChangeHook = (slug: string): CollectionBefore
           data: {
             name,
           },
+          overrideAccess: false,
+          req,
         })
       }
     }
